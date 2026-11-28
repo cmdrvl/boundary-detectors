@@ -270,6 +270,17 @@ impl Scanner {
     }
 }
 
+fn truncate_utf8(input: &str, max_bytes: usize) -> &str {
+    if input.len() <= max_bytes {
+        return input;
+    }
+    let mut end = max_bytes;
+    while end > 0 && !input.is_char_boundary(end) {
+        end -= 1;
+    }
+    &input[..end]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -309,15 +320,4 @@ mod tests {
         );
         assert_eq!(findings, scanner.scan_str(&input));
     }
-}
-
-fn truncate_utf8(input: &str, max_bytes: usize) -> &str {
-    if input.len() <= max_bytes {
-        return input;
-    }
-    let mut end = max_bytes;
-    while end > 0 && !input.is_char_boundary(end) {
-        end -= 1;
-    }
-    &input[..end]
 }

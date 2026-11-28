@@ -25,14 +25,7 @@ fn clean_payload(bytes: usize) -> Vec<u8> {
         state ^= state >> 7;
         state ^= state << 17;
         let index = usize::try_from(state % word_count).unwrap_or_default();
-        output.extend_from_slice(
-            WORDS
-                .iter()
-                .nth(index)
-                .copied()
-                .unwrap_or("steady")
-                .as_bytes(),
-        );
+        output.extend_from_slice(WORDS.get(index).copied().unwrap_or("steady").as_bytes());
         output.push(b' ');
     }
     output.truncate(bytes);
