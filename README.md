@@ -53,3 +53,7 @@ let findings = scanner.scan_str("AKIAIOSFODNN7EXAMPLE");
 assert!(!findings.is_empty());
 assert!(findings[0].match_hash.starts_with("blake3:"));
 ```
+
+---
+
+*Part of the open-source [CMD+RVL](https://cmdrvl.com) boundary stack powering [`veil`](https://cmdrvl.com/tools/veil/) and [`airlock`](https://cmdrvl.com/tools/airlock/) ([all CLI demos](https://cmdrvl.com/tools/) · [hosted MCP servers](https://cmdrvl.com/mcp-servers/)).*
